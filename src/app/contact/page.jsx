@@ -104,6 +104,8 @@ export default function ContactPage() {
             return;
         }
 
+        const consent = new FormData(event.currentTarget).has('consent');
+        const form = event.currentTarget;
         setIsSubmitting(true);
 
         try {
@@ -111,7 +113,7 @@ export default function ContactPage() {
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, subject, message }),
+                body: JSON.stringify({ name, email, subject, message, consent }),
             });
 
             if (!response.ok) {
@@ -122,6 +124,7 @@ export default function ContactPage() {
             toast.success("Сообщение отправлено!", {
                 description: "Мы ответим вам как можно скорее."
             });
+            form.elements.namedItem('consent').checked = false;
             setSubject('');
             setMessage('');
 
@@ -221,7 +224,10 @@ export default function ContactPage() {
                                     </div>
                                 </div>
 
-                                {/* Bouton Submit */}
+                                <label className="flex items-start gap-2 text-sm text-gray-700">
+                                    <input type="checkbox" name="consent" required className="mt-1 shrink-0" />
+                                    <span>Я даю согласие на обработку персональных данных (имени, электронной почты и текста сообщения) для обратной связи. <a className="text-indigo-700 underline" href="/mentions-legales#privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></span>
+                                </label>
                                 <Button type="submit" disabled={isSubmitting} className="w-full">
                                     {isSubmitting ? (
                                         <>
@@ -302,7 +308,7 @@ export default function ContactPage() {
                     {/* Lien Mentions légales */}
                     <Card className="bg-gray-50 border-0">
                         <CardContent className="p-6">
-                            <p className="text-gray-600 text-sm mb-3">{"\n                                Отправляя эту форму, вы соглашаетесь с тем, что ваши данные будут обработаны\n                                в соответствии с нашей политикой конфиденциальности.\n                            "}</p>
+                            <p className="text-gray-600 text-sm mb-3">Учебная форма. Используйте только вымышленные данные.</p>
                             <Link href="/mentions-legales" className="text-indigo-600 text-sm hover:underline">{"\n                                См. юридические уведомления →\n                            "}</Link>
                         </CardContent>
                     </Card>
