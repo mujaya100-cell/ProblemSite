@@ -9,7 +9,6 @@
  */
 
 import { NextResponse } from 'next/server';
-import { getSessionFromCookie } from '@/lib/auth';
 import { addContact } from '@/lib/event-db';
 
 /**
@@ -24,6 +23,7 @@ import { addContact } from '@/lib/event-db';
  * @example
  * // Body de la requête
  * {
+ *   "consent": true,
  *   "name": "Jean Dupont",
  *   "email": "jean@example.com",
  *   "subject": "Question sur un événement",
@@ -46,6 +46,9 @@ export async function POST(request) {
     try {
         // Extraction des données du body
         const body = await request.json();
+        if (body?.consent !== true) {
+            return NextResponse.json({ message: 'Необходимо согласие на обработку персональных данных' }, { status: 400 });
+        }
         const { name, email, subject, message } = body;
 
         // ==================== VALIDATION ====================
@@ -90,6 +93,7 @@ export async function POST(request) {
             subject: subject.trim(),
             message: message.trim(),
             createdAt: new Date().toISOString(),
+            consent: true,
             status: 'new', // new, read, replied, archived
         };
 
