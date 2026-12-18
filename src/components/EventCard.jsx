@@ -130,8 +130,8 @@ export default function EventCard({ id }) {
 
             {/* ==================== CONTENU ==================== */}
             <CardContent className="p-5 flex flex-col flex-1">
-                {/* Titre de l'événement - tronqué à 1 ligne */}
-                <h2 className="text-xl font-bold text-gray-900 mb-2 h-7 whitespace-nowrap overflow-visible">
+                {/* Titre de l'événement - tronqué à 2 lignes */}
+                <h2 className="text-xl font-bold text-gray-900 mb-2 min-h-7 line-clamp-2 wrap-anywhere">
                     {event.title}
                 </h2>
 
