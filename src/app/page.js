@@ -48,9 +48,11 @@ export default function Home() {
      * - Tri : par date croissante (le plus proche en premier)
      * - Limite : 3 événements maximum
      */
+    const startTime = event => new Date(event.date + "T" + event.time).getTime();
+    const now = new Date().getTime();
     const upcomingEvents = events
-        ?.filter(event => new Date(event.date) >= new Date())
-        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        ?.filter(event => startTime(event) > now)
+        .sort((a, b) => startTime(a) - startTime(b))
         .slice(0, 3);
 
     return (
