@@ -33,6 +33,7 @@ export default function FeedbackPrompt() {
                     email: values.get('email'),
                     message: values.get('message'),
                     subject: 'Отзыв о сайте',
+                    consent: values.has('consent'),
                 }),
             });
             if (!response.ok) throw new Error('Не удалось сохранить отзыв. Проверьте поля и попробуйте ещё раз.');
@@ -47,7 +48,7 @@ export default function FeedbackPrompt() {
     if (!open) return null;
 
     return (
-        <aside aria-label="Отзыв о сайте" className="fixed bottom-4 right-4 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-gray-200 bg-white p-5 text-gray-900 shadow-2xl">
+        <aside aria-label="Отзыв о сайте" className="fixed bottom-4 right-4 z-50 w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-5 text-gray-900 shadow-2xl">
             <button type="button" onClick={close} aria-label="Закрыть форму отзыва" className="absolute right-4 top-4 rounded p-1 text-gray-500 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-indigo-600"><X size={20} /></button>
             <h2 className="pr-8 text-lg font-bold">Как вам наш сайт?</h2>
             <p className="mt-1 text-sm text-gray-600">Поделитесь впечатлениями — это займёт всего минуту.</p>
@@ -62,6 +63,10 @@ export default function FeedbackPrompt() {
                     <textarea name="message" required minLength={20} maxLength={2000} rows={3} className="mt-1 w-full resize-y rounded-md border border-gray-300 px-3 py-2 font-normal" />
                 </label>
                 {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                <label className="flex items-start gap-2 text-sm text-gray-700">
+                    <input type="checkbox" name="consent" required className="mt-1 shrink-0" />
+                    <span>Я даю согласие на обработку персональных данных (имени, электронной почты и текста сообщения) для обратной связи. <a className="text-indigo-700 underline" href="/mentions-legales#privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></span>
+                </label>
                 <button disabled={saving} className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">{saving ? 'Сохранение…' : 'Отправить отзыв'}</button>
                 <button type="button" onClick={close} className="w-full py-1 text-sm text-gray-500 hover:text-gray-800">Не сейчас</button>
             </form>
